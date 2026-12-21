@@ -137,7 +137,7 @@
     const logo={logo:true};
     const name=current.title.replace(/^(Ubica|Enfoca) a /,'');
     switch(current.type){
-      case 'home': return [null,logo,['Arví RA','El mural cobra vida'],[]];
+      case 'home': return [null,logo,['ARVÍ 360','El mural cobra vida'],[]];
       case 'welcome': return [null,['Realidad aumentada','El mural cobra vida','Descubre cinco historias del territorio'],logo];
       case 'menu': return [null,[current.title],...portraitLayouts.menu.buttons.slice(1).map(slot=>[current.buttons.find(b=>b.id===slot.id).label])];
       case 'scan': return [['Enfoca a '+name,'Apunta a la tarjeta o al mural','y mantén quieto el dispositivo']];
@@ -187,8 +187,8 @@
       const curves=layer('cover-curves',compact?'curves.png':null);
       curves.hidden=!compact;
       const title=layer('cover-title','../title-vertical.png');
-      title.innerHTML='<span>ARVÍ <b>RA</b></span>';
-      title.setAttribute('aria-label','Arví RA');
+      title.innerHTML='<span>ARVÍ <b>360</b></span>';
+      title.setAttribute('aria-label','ARVÍ 360');
       title.setAttribute('role','img');
       if(compact){
         const v=Math.min(W/390,H/500);
@@ -320,10 +320,10 @@
           for(const line of lines){
             const row=document.createElement('span');
             row.textContent=line;
-            if(line==='Arví RA'){
-              row.textContent='Arví';
+            if(line==='ARVÍ 360'){
+              row.textContent='ARVÍ ';
               const accent=document.createElement('b');
-              accent.textContent='RA';
+              accent.textContent='360';
               row.append(accent);
             }
             tile.append(row);
@@ -475,7 +475,7 @@
         if(screen.type==='home'){
           const title=document.createElement('div');
           title.className='cover-title-wide';
-          title.innerHTML='<span>ARVÍ <b>RA</b></span>';
+          title.innerHTML='<span>ARVÍ <b>360</b></span>';
           title.style.backgroundImage='url(assets/title-wide.png)';
           rect(title,[91,578,792,196]);
           fragment.append(title);
